@@ -89,54 +89,54 @@ function BandanaImage({
 }
 
 const amuletteColors: BandanaColor[] = [
-  { id: "crepuscule", name: "Crépuscule", swatch: "#3b3455", productImage: "/couture/bandanas/amulette-crepuscule.png", wornImage: "/couture/bandanas/amulette-crepuscule-perro.png" },
-  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/amulette-foret.png", wornImage: "/couture/bandanas/amulette-foret-perro.png" },
-  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/amulette-ciel.png", wornImage: "/couture/bandanas/amulette-ciel-perro.png" },
-  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/amulette-framboise.jpg", wornImage: "/couture/bandanas/amulette-framboise-perro.png" },
-  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/amulette-ivoire.png", wornImage: "/couture/bandanas/amulette-ivoire-perro.png" },
-  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/amulette-lilas.png", wornImage: "/couture/bandanas/amulette-lilas-perro.png" },
-  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/amulette-soleil.png", wornImage: "/couture/bandanas/amulette-soleil-perro.png" },
-  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/amulette-tangerine.png", wornImage: "/couture/bandanas/amulette-tangerine-perro.png" },
-  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/amulette-terracotta.png", wornImage: "/couture/bandanas/amulette-terracotta-perro.png" },
+  { id: "crepuscule", name: "Crépuscule", swatch: "#3b3455", productImage: "/couture/bandanas/amulette-crepuscule-web.webp", wornImage: "/couture/bandanas/amulette-crepuscule-perro-web.webp" },
+  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/amulette-foret-web.webp", wornImage: "/couture/bandanas/amulette-foret-perro-web.webp" },
+  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/amulette-ciel-web.webp", wornImage: "/couture/bandanas/amulette-ciel-perro-web.webp" },
+  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/amulette-framboise-web.webp", wornImage: "/couture/bandanas/amulette-framboise-perro-web.webp" },
+  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/amulette-ivoire-web.webp", wornImage: "/couture/bandanas/amulette-ivoire-perro-web.webp" },
+  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/amulette-lilas-web.webp", wornImage: "/couture/bandanas/amulette-lilas-perro-web.webp" },
+  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/amulette-soleil-web.webp", wornImage: "/couture/bandanas/amulette-soleil-perro-web.webp" },
+  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/amulette-tangerine-web.webp", wornImage: "/couture/bandanas/amulette-tangerine-perro-web.webp" },
+  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/amulette-terracotta-web.webp", wornImage: "/couture/bandanas/amulette-terracotta-perro-web.webp" },
 ];
 
 const abeilleColors: BandanaColor[] = [
-  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/abeille-ciel.png", wornImage: "/couture/bandanas/abeille-ciel-perro.png" },
-  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/abeille-foret.png", wornImage: "/couture/bandanas/abeille-foret-perro.png" },
-  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/abeille-tangerine.jpg", wornImage: "/couture/bandanas/abeille-tangerine-perro.png" },
-  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/abeille-lilas.png", wornImage: "/couture/bandanas/abeille-lilas-perro.png" },
-  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/abeille-ivoire.png", wornImage: "/couture/bandanas/abeille-ivoire-perro.png" },
-  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/abeille-framboise.png", wornImage: "/couture/bandanas/abeille-framboise-perro.png" },
-  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/abeille-soleil.png", wornImage: "/couture/bandanas/abeille-soleil-perro.png" },
-  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/abeille-terracotta.png", wornImage: "/couture/bandanas/abeille-terracotta-perro.png" },
+  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/abeille-ciel-web.webp", wornImage: "/couture/bandanas/abeille-ciel-perro-web.webp" },
+  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/abeille-foret-web.webp", wornImage: "/couture/bandanas/abeille-foret-perro-web.webp" },
+  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/abeille-tangerine-web.webp", wornImage: "/couture/bandanas/abeille-tangerine-perro-web.webp" },
+  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/abeille-lilas-web.webp", wornImage: "/couture/bandanas/abeille-lilas-perro-web.webp" },
+  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/abeille-ivoire-web.webp", wornImage: "/couture/bandanas/abeille-ivoire-perro-web.webp" },
+  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/abeille-framboise-web.webp", wornImage: "/couture/bandanas/abeille-framboise-perro-web.webp" },
+  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/abeille-soleil-web.webp", wornImage: "/couture/bandanas/abeille-soleil-perro-web.webp" },
+  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/abeille-terracotta-web.webp", wornImage: "/couture/bandanas/abeille-terracotta-perro-web.webp" },
 ];
 
 const coeurSacreColors: BandanaColor[] = [
-  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/coeur-sacre-ciel.png", wornImage: "/couture/bandanas/coeur-sacre-ciel-perro.png" },
-  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/coeur-sacre-foret.png", wornImage: "/couture/bandanas/coeur-sacre-foret-perro.png" },
-  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/coeur-sacre-framboise.jpg", wornImage: "/couture/bandanas/coeur-sacre-framboise-perro.png" },
-  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/coeur-sacre-ivoire.png", wornImage: "/couture/bandanas/coeur-sacre-ivoire-perro.png" },
-  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/coeur-sacre-lilas.png", wornImage: "/couture/bandanas/coeur-sacre-lilas-perro.png" },
-  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/coeur-sacre-soleil.png", wornImage: "/couture/bandanas/coeur-sacre-soleil-perro.png" },
-  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/coeur-sacre-tangerine.png", wornImage: "/couture/bandanas/coeur-sacre-tangerine-perro.png" },
-  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/coeur-sacre-terracotta.png", wornImage: "/couture/bandanas/coeur-sacre-terracotta-perro.png" },
+  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/coeur-sacre-ciel-web.webp", wornImage: "/couture/bandanas/coeur-sacre-ciel-perro-web.webp" },
+  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/coeur-sacre-foret-web.webp", wornImage: "/couture/bandanas/coeur-sacre-foret-perro-web.webp" },
+  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/coeur-sacre-framboise-web.webp", wornImage: "/couture/bandanas/coeur-sacre-framboise-perro-web.webp" },
+  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/coeur-sacre-ivoire-web.webp", wornImage: "/couture/bandanas/coeur-sacre-ivoire-perro-web.webp" },
+  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/coeur-sacre-lilas-web.webp", wornImage: "/couture/bandanas/coeur-sacre-lilas-perro-web.webp" },
+  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/coeur-sacre-soleil-web.webp", wornImage: "/couture/bandanas/coeur-sacre-soleil-perro-web.webp" },
+  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/coeur-sacre-tangerine-web.webp", wornImage: "/couture/bandanas/coeur-sacre-tangerine-perro-web.webp" },
+  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/coeur-sacre-terracotta-web.webp", wornImage: "/couture/bandanas/coeur-sacre-terracotta-perro-web.webp" },
 ];
 
 const oracleColors: BandanaColor[] = [
-  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/oracle-ciel.png", wornImage: "/couture/bandanas/oracle-ciel-perro.png" },
-  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/oracle-foret.png", wornImage: "/couture/bandanas/oracle-foret-perro.png" },
-  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/oracle-framboise.png", wornImage: "/couture/bandanas/oracle-framboise-perro.png" },
-  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/oracle-ivoire.png", wornImage: "/couture/bandanas/oracle-ivoire-perro.png" },
-  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/oracle-lilas.png", wornImage: "/couture/bandanas/oracle-lilas-perro.png" },
-  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/oracle-soleil.png", wornImage: "/couture/bandanas/oracle-soleil-perro.png" },
-  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/oracle-tangerine.png", wornImage: "/couture/bandanas/oracle-tangerine-perro.png" },
-  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/oracle-terracotta.png", wornImage: "/couture/bandanas/oracle-terracotta-perro.png" },
+  { id: "ciel", name: "Ciel", swatch: "#a9cdf5", productImage: "/couture/bandanas/oracle-ciel-web.webp", wornImage: "/couture/bandanas/oracle-ciel-perro-web.webp" },
+  { id: "foret", name: "Fôret", swatch: "#355c45", productImage: "/couture/bandanas/oracle-foret-web.webp", wornImage: "/couture/bandanas/oracle-foret-perro-web.webp" },
+  { id: "framboise", name: "Framboise", swatch: "#bd496f", productImage: "/couture/bandanas/oracle-framboise-web.webp", wornImage: "/couture/bandanas/oracle-framboise-perro-web.webp" },
+  { id: "ivoire", name: "Ivoire", swatch: "#eee4d2", productImage: "/couture/bandanas/oracle-ivoire-web.webp", wornImage: "/couture/bandanas/oracle-ivoire-perro-web.webp" },
+  { id: "lilas", name: "Lilas", swatch: "#bba3d5", productImage: "/couture/bandanas/oracle-lilas-web.webp", wornImage: "/couture/bandanas/oracle-lilas-perro-web.webp" },
+  { id: "soleil", name: "Soleil", swatch: "#d7a936", productImage: "/couture/bandanas/oracle-soleil-web.webp", wornImage: "/couture/bandanas/oracle-soleil-perro-web.webp" },
+  { id: "tangerine", name: "Tangerine", swatch: "#dd7843", productImage: "/couture/bandanas/oracle-tangerine-web.webp", wornImage: "/couture/bandanas/oracle-tangerine-perro-web.webp" },
+  { id: "terracotta", name: "Terracotta", swatch: "#b86549", productImage: "/couture/bandanas/oracle-terracotta-web.webp", wornImage: "/couture/bandanas/oracle-terracotta-perro-web.webp" },
 ];
 
 const confettiColors: BandanaColor[] = [
-  { id: "rose", name: "Rosé", swatch: "linear-gradient(135deg,#ed93d4 0 68%,#ff6f19 68%)", productImage: "/couture/bandanas/confetti-rose.png", wornImage: "/couture/bandanas/confetti-rose-perro.png" },
-  { id: "macaron", name: "Macaron", swatch: "linear-gradient(135deg,#f4accb 0 33%,#cbe6ef 33% 66%,#f4dfa4 66%)", productImage: "/couture/bandanas/confetti-macaron.png", wornImage: "/couture/bandanas/confetti-macaron-perro.jpg" },
-  { id: "framboise", name: "Framboise", swatch: "linear-gradient(135deg,#c91577 0 68%,#baf0dc 68%)", productImage: "/couture/bandanas/confetti-framboise.png", wornImage: "/couture/bandanas/confetti-framboise-perro.png" },
+  { id: "rose", name: "Rosé", swatch: "linear-gradient(135deg,#ed93d4 0 68%,#ff6f19 68%)", productImage: "/couture/bandanas/confetti-rose-web.webp", wornImage: "/couture/bandanas/confetti-rose-perro-web.webp" },
+  { id: "macaron", name: "Macaron", swatch: "linear-gradient(135deg,#f4accb 0 33%,#cbe6ef 33% 66%,#f4dfa4 66%)", productImage: "/couture/bandanas/confetti-macaron-web.webp", wornImage: "/couture/bandanas/confetti-macaron-perro-web.webp" },
+  { id: "framboise", name: "Framboise", swatch: "linear-gradient(135deg,#c91577 0 68%,#baf0dc 68%)", productImage: "/couture/bandanas/confetti-framboise-web.webp", wornImage: "/couture/bandanas/confetti-framboise-perro-web.webp" },
 ];
 
 const collections: BandanaCollection[] = [
