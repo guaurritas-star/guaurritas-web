@@ -16,6 +16,7 @@ import "./store-native-window.css";
 import "./ux-overlap-fixes.css";
 import "./guaurriverse-store.css";
 import "./cuisine-catalog-ux.css";
+import "./petcake-antojo.css";
 import "./cuisine-product-ux.css";
 import "./petcake-mobile-steps.css";
 import "./store-retro-moments.css";
