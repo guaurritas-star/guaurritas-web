@@ -23,3 +23,9 @@
 .petcake-antojo button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 .petcake-antojo-thumbs button:has(img[src$=".jpg"]) img { object-fit: cover; }
 .petcake-antojo img[src$="/melody.jpg"] { object-fit: contain !important; background: #6f7072; }
+
+.welcome-antojo { grid-column: 1 / -1; min-width: 0; display: grid; justify-items: center; gap: 8px; }
+.welcome-antojo .petcake-antojo { width: 100%; }
+.welcome-antojo > a { display: inline-flex; align-items: center; min-height: 48px; color: #334da5; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 639px) { .welcome-antojo { grid-row: 4; } }
+@media (min-width: 640px) { .welcome-antojo .petcake-antojo-media { height: 360px; } .welcome-antojo .petcake-antojo-arrow { top: 156px; } }

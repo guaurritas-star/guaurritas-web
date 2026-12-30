@@ -4,13 +4,15 @@ import SystemIcon from "@/components/ui/SystemIcon";
 import Image from "next/image";
 import { withBasePath } from "@/lib/base-path";
 import type { FulfillmentMode } from "@/lib/fulfillment-store";
-import CommunityCarousel from "./CommunityCarousel";
+import PetcakeAntojoGallery from "@/components/store/PetcakeAntojoGallery";
+import { getCuisineOptionPrice } from "@/lib/national-pricing";
 import { ShoppingButton } from "@/components/ui/ShoppingControls";
 
 export const COMMUNITY_URL = "https://www.guaurritas.com/#comp-m4qz2a3f_r_comp-mnnkixwd";
 
-export default function WelcomeApp({ onShop, onCommunity }: {
+export default function WelcomeApp({ onShop, onAntojo, onCommunity }: {
   onShop: (mode: FulfillmentMode) => void;
+  onAntojo: (title: string) => void;
   onCommunity: () => void;
 }) {
   return <div className="welcome-app">
@@ -36,13 +38,14 @@ export default function WelcomeApp({ onShop, onCommunity }: {
       </div>
       <p>Elige tu ubicación para ver el catálogo.</p>
     </div>
-    <section className="welcome-community" aria-labelledby="welcome-community-title">
-      <span aria-hidden="true" className="welcome-paw"><SystemIcon name="paw" /></span>
-      <h2 id="welcome-community-title">Nuestra comunidad</h2>
-      <CommunityCarousel />
+    <div className="welcome-antojo">
+      <PetcakeAntojoGallery
+        priceLabel={`desde $${getCuisineOptionPrice("petcakes", 0, 150, "leon")} · solo en León`}
+        onChoose={onAntojo}
+      />
       <a href={COMMUNITY_URL} target="_top" onClick={event => { event.preventDefault(); onCommunity(); }}>
         Ver opiniones y fotos <span aria-hidden="true">→</span>
       </a>
-    </section>
+    </div>
   </div>;
 }

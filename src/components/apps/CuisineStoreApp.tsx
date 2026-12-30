@@ -9,7 +9,7 @@ import Image from "next/image";
 import { useBrowserSearch } from "@/lib/browser-location";
 import { useAsyncResource } from "@/lib/use-async-resource";
 import AddToCartFeedback from "@/components/cart/AddToCartFeedback";
-import PetcakeAntojoGallery from "@/components/store/PetcakeAntojoGallery";
+import { takePendingAntojo } from "@/lib/petcake-antojo";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { addCartItem, cartFulfillmentConflict, useCart } from "@/lib/cart-store";
 import { requestSystemCartOpen } from "@/lib/cart-events";
@@ -1076,6 +1076,21 @@ export default function CuisineStoreApp({
     setBirthdayCandleNumber("");
     setNotice("");
   };
+
+  // Si llega desde «Quiero uno así» de la bienvenida, abre Petcakes con la idea anotada.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const title = takePendingAntojo();
+      const petcakes = title ? products.find((product) => product.id === "petcakes") : undefined;
+      if (!petcakes) return;
+      openProduct(petcakes);
+      setCustomize("yes");
+      setPersonalizationIdea(`Como el de «${title}»`);
+    });
+    return () => window.cancelAnimationFrame(frame);
+    // Solo al montar la tienda.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selectInspirationPhotos = (files: FileList | null) => {
     if (!files?.length) return;
@@ -3210,7 +3225,6 @@ export default function CuisineStoreApp({
     );
   }
 
-  const petcakeProduct = visibleProducts.find((product) => product.id === "petcakes");
 
   return (
     <section className="boutique-retail boutique-catalog cuisine-catalog-ux -m-4 min-h-[32rem] bg-white sm:-m-6">
@@ -3296,16 +3310,6 @@ export default function CuisineStoreApp({
           )}
         </div>
 
-        {!query && petcakeProduct && (
-          <PetcakeAntojoGallery
-            priceLabel={priceFrom(petcakeProduct, fulfillmentMode)}
-            onChoose={(title) => {
-              openProduct(petcakeProduct);
-              setCustomize("yes");
-              setPersonalizationIdea(`Como el de «${title}»`);
-            }}
-          />
-        )}
 
         <div className="boutique-product-grid cuisine-catalog-grid mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map((product) => (

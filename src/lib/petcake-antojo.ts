@@ -21,3 +21,12 @@ export const antojoPetcakes: readonly AntojoPetcake[] = [
   { title: "Home run", image: "/cuisine/products/petcakes-transparent.png", alt: "Petcake de beisbol con pasto verde y un perrito" },
   { title: "Noche de brujas", image: "/cuisine/products/petcakes-sizes-v2/mediano.webp", alt: "Petcake rosa con calabazas y un fantasma" },
 ];
+
+/** Lleva la idea elegida en la bienvenida hasta el configurador de la tienda. */
+let pendingAntojo: string | null = null;
+export const setPendingAntojo = (title: string) => { pendingAntojo = title; };
+export function takePendingAntojo() {
+  const title = pendingAntojo;
+  pendingAntojo = null;
+  return title;
+}
