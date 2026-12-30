@@ -3,3 +3,4 @@
 .shopping-window .welcome-community .community-carousel--fotos .community-card-media { height: 290px; overflow: hidden; }
 .community-carousel--fotos .community-card-media img { object-fit: cover; }
 .community-carousel--fotos .community-read-review { width: calc(100% - 16px); margin-top: 8px; }
+.community-carousel--fotos .community-card-media img[src$="/melody.jpg"] { object-fit: contain; }
