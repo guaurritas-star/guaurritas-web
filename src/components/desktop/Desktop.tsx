@@ -1,5 +1,6 @@
 "use client";
 
+import { setPendingAntojo } from "@/lib/petcake-antojo";
 import { halloweenIsActive } from "@/lib/seasonal-promotions";
 
 import SystemIcon from "@/components/ui/SystemIcon";
@@ -921,7 +922,7 @@ export default function Desktop() {
           }
         >
           {selectedApp.id === "bienvenida" ? (
-            <WelcomeApp onShop={mode => openStore("cuisine", mode)} onCommunity={openCommunity} />
+            <WelcomeApp onShop={mode => openStore("cuisine", mode)} onAntojo={title => { setPendingAntojo(title); openStore("cuisine", "leon"); }} onCommunity={openCommunity} />
           ) : selectedApp.id === "tienda" ? (
             <StoreApp onBack={closeActiveApp} />
           ) : selectedApp.id === "mundos" ? (
