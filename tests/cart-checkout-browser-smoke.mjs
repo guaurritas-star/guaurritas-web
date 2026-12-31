@@ -123,7 +123,7 @@ try {
       assert.equal(await panel.getByRole('button', { name: /Transferencia SPEI/ }).getAttribute('aria-pressed'), 'true');
       await panel.getByRole('button', { name: 'Continuar con transferencia' }).waitFor();
       await panel.getByRole('button', { name: /Tarjeta \/ pago en línea/ }).click();
-      const pay = panel.getByRole('button', { name: 'Pagar $425.00 con tarjeta', exact: true });
+      const pay = panel.getByRole('button', { name: 'Pagar $400.00 con tarjeta', exact: true });
       await pay.scrollIntoViewIfNeeded();
       await page.screenshot({ path: `os-qa-artifacts/cart-review-${engine}-${width}-${embed ? 'iframe' : 'direct'}.png` });
       await pay.click();
@@ -133,7 +133,7 @@ try {
         assert.equal(messages.length, 1);
         assert.equal(messages[0].items[0].quantity, 2);
         assert.deepEqual(messages[0].items[0].catalogReference, reference);
-        assert.equal(messages[0].items[0].catalogOverrideFields.price, '212.50');
+        assert.equal(messages[0].items[0].catalogOverrideFields.price, '200.00');
         const marker = JSON.parse(messages[0].buyerNote.split('GUAURRITAS_PREFS:')[1]);
         assert.equal(marker.m, 'home_delivery'); assert.equal(marker.a, 'Calle Prueba 123, León');
         assert.equal(marker.d, '2030-12-02'); assert.equal(marker.t, '19:00');
