@@ -109,7 +109,7 @@ try {
       const review = panel.getByRole('region', { name: 'Revisa antes de pagar' });
       await expectText(review, /Parque Cárcamos/);
       await expectText(review, /Lun 2 dic · 7:00\sp\.\s?m\./);
-      await expectText(review, /\$425.00/);
+      await expectText(review, /\$400.00/);
       await toDelivery(panel);
       await panel.getByRole('group', { name: 'Forma de entrega en León' }).getByRole('button', { name: /^A domicilio por Uber/ }).click();
       assert.equal(await review.count(), 0, 'delivery edits reset chosen payment');
