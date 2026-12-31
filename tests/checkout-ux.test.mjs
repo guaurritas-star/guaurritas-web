@@ -35,15 +35,14 @@ test('checkout guidance identifies missing fields without changing delivery elig
   assert.match(leonCheckoutErrors({ ...base, deliveryMethod: 'home_delivery' }).address, /dirección/);
 });
 
-test('Wix handoff retains quantities, variants, custom fields and protected online totals', () => {
-  const pricing = load('src/lib/payment-pricing.ts');
+test('Wix handoff retains quantities, variants, custom fields and the single published price', () => {
   const messages = [];
   const mod = { exports: {} };
   const self = {};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/wix-checkout-bridge.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText, { exports: mod.exports, module: mod, window: { self, top: {}, parent: { postMessage: data => messages.push(data) } },
-    require: name => name === '@/lib/payment-pricing' ? pricing : prefs });
+    require: () => prefs });
   const item = { id: 'fixture', name: 'Petcake', detail: 'Chico · Pollo', quantity: 2, unitPrice: 199,
     fulfillment: 'leon', personalization: 'Luna', wix: { supported: true, catalogReference: {
       appId: 'stores', catalogItemId: 'product', options: { variantId: 'variant', customTextFields: { Nombre: 'Luna' } },
@@ -53,7 +52,7 @@ test('Wix handoff retains quantities, variants, custom fields and protected onli
   const payload = messages[0];
   assert.equal(payload.items[0].quantity, 2);
   assert.equal(payload.items[0].catalogReference, item.wix.catalogReference);
-  assert.equal(Number(payload.items[0].catalogOverrideFields.price) * 2, pricing.buildProtectedUnitPrices([item]).protectedTotal);
+  assert.equal(payload.items[0].catalogOverrideFields.price, '199.00', 'card pays the same price as SPEI');
   assert.match(payload.buyerNote, /Luna/);
   assert.match(payload.buyerNote, /GUAURRITAS_PREFS:/);
   assert.equal(mod.exports.requestWixCheckout([{ ...item, fulfillment: 'national' }]).ok, true);
@@ -61,14 +60,9 @@ test('Wix handoff retains quantities, variants, custom fields and protected onli
   assert.equal(mod.exports.requestWixCheckout([{ ...item, wix: { supported: false } }]).ok, false);
   assert.equal(messages.length, 2);
 });
-test('card total has no stray cents when a single-unit line can absorb the rounding', () => {
+test('the single price already covers card processing on the $5 step', () => {
   const pricing = load('src/lib/payment-pricing.ts');
-  const mk = (id, unitPrice, quantity = 1) => ({ id, fulfillment: 'leon', unitPrice, quantity, name: id });
-  for (const items of [[mk('a', 85), mk('b', 85), mk('c', 113)], [mk('a', 150), mk('b', 160)], [mk('a', 85), mk('b', 119), mk('c', 40)], [mk('a', 85, 2), mk('b', 79)]]) {
-    const result = pricing.buildProtectedUnitPrices(items);
-    const charged = items.reduce((sum, item) => sum + result.unitPrices.get(`leon:${item.id}`) * item.quantity, 0);
-    assert.equal(Math.round(charged * 100) / 100, result.protectedTotal);
-    assert.equal(result.protectedTotal % 5, 0, `total ${result.protectedTotal} should stay on the $5 step`);
-    for (const item of items) assert.ok(result.unitPrices.get(`leon:${item.id}`) >= item.unitPrice);
+  for (const [before, after] of [[85, 95], [180, 195], [600, 630], [219, 235]]) {
+    assert.equal(pricing.calculateProtectedOnlineTotal(before), after);
   }
 });

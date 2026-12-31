@@ -1,6 +1,5 @@
 import type { CartItem } from "@/lib/cart-store";
 import type { WixCatalogReference } from "@/lib/wix-commerce-map";
-import { buildProtectedUnitPrices } from "@/lib/payment-pricing";
 import {
   buildOrderBuyerNote,
   type LeonOrderPreferences,
@@ -63,21 +62,10 @@ export function requestWixCheckout(
     };
   }
 
-  const protectedPricing = items.some((item) => item.fulfillment === "leon")
-    ? buildProtectedUnitPrices(items)
-    : null;
-
   const checkoutItems: WixCheckoutPayloadItem[] = items.map((item) => {
     if (!item.wix.supported) {
       throw new Error(`Unsupported Wix cart item: ${item.id}`);
     }
-
-    const checkoutUnitPrice =
-      item.fulfillment === "national"
-        ? item.unitPrice
-        : protectedPricing?.unitPrices.get(
-            `${item.fulfillment}:${item.id}`,
-          ) ?? item.unitPrice;
 
     return {
       cartItemId: item.id,
@@ -87,7 +75,7 @@ export function requestWixCheckout(
       fulfillment: item.fulfillment,
       catalogReference: item.wix.catalogReference,
       catalogOverrideFields: {
-        price: checkoutUnitPrice.toFixed(2),
+        price: item.unitPrice.toFixed(2),
       },
     };
   });

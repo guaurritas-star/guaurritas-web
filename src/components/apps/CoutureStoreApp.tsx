@@ -148,7 +148,7 @@ const collections: BandanaCollection[] = [
     description: "Un amuleto tejido para cuidar sus aventuras con mucho estilo.",
     detail:
       "Bandana artesanal tejida a mano, con flecos y herraje decorativo de ojo. Se ajusta con sus propias tiras y está pensada como accesorio de uso supervisado.",
-    prices: { mini: 219, chica: 279, mediana: 329, grande: 379, xl: 439 },
+    prices: { mini: 235, chica: 295, mediana: 350, grande: 400, xl: 465 },
     nationalPrices: { mini: 249, chica: 309, mediana: 359, grande: 409, xl: 479 },
     colors: amuletteColors,
   },
@@ -160,7 +160,7 @@ const collections: BandanaCollection[] = [
     description: "Tejido, cuentas y textura para un look especial sin perder el encanto artesanal.",
     detail:
       "Bandana artesanal tejida a mano, con flecos y cuentas decorativas. Se ajusta con sus propias tiras y está pensada como accesorio de uso supervisado.",
-    prices: { mini: 219, chica: 279, mediana: 329, grande: 379, xl: 439 },
+    prices: { mini: 235, chica: 295, mediana: 350, grande: 400, xl: 465 },
     nationalPrices: { mini: 249, chica: 309, mediana: 359, grande: 409, xl: 479 },
     colors: abeilleColors,
   },
@@ -172,7 +172,7 @@ const collections: BandanaCollection[] = [
     description: "Tejido artesanal y un corazón protagonista para un look especial.",
     detail:
       "Bandana artesanal tejida a mano, con flecos y herraje decorativo de corazón. Se ajusta con sus propias tiras y está pensada como accesorio de uso supervisado.",
-    prices: { mini: 219, chica: 279, mediana: 329, grande: 379, xl: 439 },
+    prices: { mini: 235, chica: 295, mediana: 350, grande: 400, xl: 465 },
     nationalPrices: { mini: 249, chica: 309, mediana: 359, grande: 409, xl: 479 },
     colors: coeurSacreColors,
   },
@@ -184,7 +184,7 @@ const collections: BandanaCollection[] = [
     description: "Una mirada protagonista tejida a mano para un look místico y especial.",
     detail:
       "Bandana artesanal tejida a mano, con flecos y aplique decorativo de ojo con cuentas. Se ajusta con sus propias tiras y está pensada como accesorio de uso supervisado.",
-    prices: { mini: 219, chica: 279, mediana: 329, grande: 379, xl: 439 },
+    prices: { mini: 235, chica: 295, mediana: 350, grande: 400, xl: 465 },
     nationalPrices: { mini: 249, chica: 309, mediana: 359, grande: 409, xl: 479 },
     colors: oracleColors,
   },
@@ -196,7 +196,7 @@ const collections: BandanaCollection[] = [
     description: "Pompones, color y detalles joya para celebrar cada paseo como una fiesta.",
     detail:
       "Bandana artesanal tejida a mano con flecos, pompones y detalles decorativos. Se ajusta con sus propias tiras y está pensada como accesorio de uso supervisado.",
-    prices: { mini: 219, chica: 279, mediana: 329, grande: 379, xl: 439 },
+    prices: { mini: 235, chica: 295, mediana: 350, grande: 400, xl: 465 },
     nationalPrices: { mini: 249, chica: 309, mediana: 359, grande: 409, xl: 479 },
     colors: confettiColors,
   },

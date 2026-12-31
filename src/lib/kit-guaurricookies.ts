@@ -1,7 +1,7 @@
 export const KIT_GUAURRICOOKIES_PRODUCT_KEY = "guaurricookies-kit";
 export const KIT_GUAURRICOOKIES_WIX_PRODUCT_ID =
   "0e801d31-decc-4968-817c-983387a0a5cd";
-export const KIT_GUAURRICOOKIES_PRICE = 299;
+export const KIT_GUAURRICOOKIES_PRICE = 320;
 export const KIT_GUAURRICOOKIES_BAG_COUNT = 4;
 export const KIT_GUAURRICOOKIES_CONFIG_URL =
   "https://www.guaurritas.com/_functions/kitGuaurriCookies";
