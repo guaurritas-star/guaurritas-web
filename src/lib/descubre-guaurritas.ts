@@ -1,7 +1,7 @@
 export const DESCUBRE_GUAURRITAS_PRODUCT_KEY = "descubre-guaurritas";
 export const DESCUBRE_GUAURRITAS_WIX_PRODUCT_ID =
   "38398e06-6172-4a2c-90ca-1337a716d02c";
-export const DESCUBRE_GUAURRITAS_PRICE = 399;
+export const DESCUBRE_GUAURRITAS_PRICE = 425;
 export const DESCUBRE_GUAURRITAS_COOKIE_COUNT = 2;
 export const DESCUBRE_GUAURRITAS_IMAGE_URL =
   "https://static.wixstatic.com/media/24a095_8c5b65b9e236456eaf1ad34fa70cc900~mv2.png";

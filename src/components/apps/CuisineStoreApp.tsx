@@ -1,7 +1,7 @@
 "use client";
 
 import { buildSearchPlan, matchesSearch as matchesSearchPlan, SEARCH_SUGGESTIONS } from "@/lib/store-search";
-import { halloweenRate, halloweenPrice } from "@/lib/seasonal-promotions";
+import { halloweenRate } from "@/lib/seasonal-promotions";
 import ProductPrice from "@/components/ui/ProductPrice";
 import SystemIcon from "@/components/ui/SystemIcon";
 import RetailCartButton from "@/components/ui/RetailCartButton";
@@ -296,10 +296,10 @@ const products: CuisineProduct[] = [
     image: "/cuisine/products/guaurricookies-vitrolero.webp",
     imageAlt: "Galletas Guaurricookies horneadas para mascotas",
     options: [
-      { label: "300 g", price: 180, grams: 300 },
-      { label: "400 g", price: 240, grams: 400 },
-      { label: "500 g", price: 300, grams: 500 },
-      { label: "1 kg", price: 600, grams: 1000 },
+      { label: "300 g", price: 195, grams: 300 },
+      { label: "400 g", price: 255, grams: 400 },
+      { label: "500 g", price: 320, grams: 500 },
+      { label: "1 kg", price: 630, grams: 1000 },
     ],
     detail:
       "Para lomitos. Elige de 300 g a 10 kg, siempre en pasos de 100 g, y reparte el total entre uno o varios sabores: cacahuate con tocino; pollo con calabaza y coco rallado; pollo con zanahoria y cúrcuma; o manzana con plátano.",
@@ -317,28 +317,28 @@ const products: CuisineProduct[] = [
     options: [
       {
         label: "Cacahuate con tocino · 100 g",
-        price: 85,
+        price: 95,
         image: "/cuisine/products/happy-bag-flavors-v6/peanut-bacon.webp",
         imageAlt: "Happy Bag sabor cacahuate con tocino",
         guaranteedAnalysis: cookieFlavorAnalyses["Cacahuate con tocino"],
       },
       {
         label: "Pollo con zanahoria · 100 g",
-        price: 85,
+        price: 95,
         image: "/cuisine/products/happy-bag-flavors-v6/chicken-carrot.webp",
         imageAlt: "Happy Bag sabor pollo con zanahoria",
         guaranteedAnalysis: cookieFlavorAnalyses["Pollo con zanahoria"],
       },
       {
         label: "Pollo con calabaza · 100 g",
-        price: 85,
+        price: 95,
         image: "/cuisine/products/happy-bag-flavors-v6/chicken-pumpkin.webp",
         imageAlt: "Happy Bag sabor pollo con calabaza",
         guaranteedAnalysis: cookieFlavorAnalyses["Pollo con calabaza"],
       },
       {
         label: "Manzana con plátano · 100 g",
-        price: 85,
+        price: 95,
         image: "/cuisine/products/happy-bag-flavors-v6/apple-banana.webp",
         imageAlt: "Happy Bag sabor manzana con plátano",
         guaranteedAnalysis: cookieFlavorAnalyses["Manzana con plátano"],
@@ -407,7 +407,7 @@ const products: CuisineProduct[] = [
     options: [
       {
         label: "Res · 60 g",
-        price: 119,
+        price: 130,
         ingredients: [
           "Res deshidratada",
           "Camote",
@@ -429,7 +429,7 @@ const products: CuisineProduct[] = [
       },
       {
         label: "Pollo · 60 g",
-        price: 119,
+        price: 130,
         ingredients: [
           "Pollo deshidratado",
           "Calabaza",
@@ -465,7 +465,7 @@ const products: CuisineProduct[] = [
     options: [
       {
         label: "Bolsa con 10 sticks",
-        price: 79,
+        price: 90,
         ingredients: [
           "Harina de maíz",
           "Fibra de chícharo",
@@ -509,39 +509,39 @@ const products: CuisineProduct[] = [
     options: [
       {
         label: "Chico · betún",
-        price: 150,
+        price: 165,
         image: "/cuisine/products/petcakes-sizes-v2/chico.webp",
         imageAlt: "Petcake chico personalizado de ejemplo",
       },
       {
         label: "Chico · fondant",
-        price: 250,
+        price: 265,
         image: "/cuisine/products/petcakes-sizes-v2/chico.webp",
         imageAlt: "Petcake chico personalizado de ejemplo",
       },
       {
         label: "Mediano · betún",
-        price: 305,
+        price: 325,
         image: "/cuisine/products/petcakes-sizes-v2/mediano.webp",
         imageAlt: "Petcake mediano con decoración de Halloween",
       },
       {
         label: "Mediano · fondant",
-        price: 375,
+        price: 395,
         image: "/cuisine/products/petcakes-sizes-v2/mediano.webp",
         imageAlt: "Petcake mediano con decoración de Halloween",
       },
-      { label: "Grande · betún", price: 405 },
-      { label: "Grande · fondant", price: 475 },
+      { label: "Grande · betún", price: 430 },
+      { label: "Grande · fondant", price: 500 },
       {
         label: "Jumbo · betún",
-        price: 625,
+        price: 660,
         image: "/cuisine/products/petcakes-sizes-v2/plus-grande.webp",
         imageAlt: "Petcake plus grande con decoración colorida",
       },
       {
         label: "Jumbo · fondant",
-        price: 895,
+        price: 940,
         image: "/cuisine/products/petcakes-sizes-v2/plus-grande.webp",
         imageAlt: "Petcake plus grande con decoración colorida",
       },
@@ -562,8 +562,8 @@ const products: CuisineProduct[] = [
     image: "/cuisine/products/cupcakes-card-v4.webp",
     imageAlt: "Cupcake decorado para mascotas",
     options: [
-      { label: "Individual", price: 40 },
-      { label: "Caja de 4", price: 150 },
+      { label: "Individual", price: 50 },
+      { label: "Caja de 4", price: 165 },
     ],
     detail:
       "Se preparan con harina de avena e ingredientes naturales. Puedes pedir uno o una caja de 4, elegir lomito o michi y seleccionar su proteína: pollo, res o mixto para lomitos; atún, pollo o hígado para michis.",
@@ -580,7 +580,7 @@ const products: CuisineProduct[] = [
       "Dos bocaditos de fiesta para sumar color, proteína y espíritu Guaurritas a su mesa dulce.",
     image: "/cuisine/products/cake-pops-card-v4.webp",
     imageAlt: "Tres Cake Pops decorados para mascotas",
-    options: [{ label: "Pareja", price: 40 }],
+    options: [{ label: "Pareja", price: 50 }],
     detail:
       "La presentación incluye 2 Cake Pops elaborados con harina de avena, ingredientes naturales y fondant especial para mascotas. Elige lomito o michi y su proteína: pollo, res o mixto; o atún, pollo o hígado, respectivamente.",
     customizable: true,
@@ -597,8 +597,8 @@ const products: CuisineProduct[] = [
     image: "/cuisine/products/dognuts-card-v7.webp",
     imageAlt: "Cuatro Dognuts decoradas como caritas de lomitos",
     options: [
-      { label: "Pack de 3", price: 105 },
-      { label: "Pack de 4", price: 140 },
+      { label: "Pack de 3", price: 115 },
+      { label: "Pack de 4", price: 150 },
     ],
     detail:
       "Hechas con harina de avena, ingredientes naturales y fondant especial para mascotas. Elige pack de 3 o 4, lomito o michi y la proteína correspondiente: pollo, res o mixto; o atún, pollo o hígado.",
@@ -614,7 +614,7 @@ const products: CuisineProduct[] = [
       "La corunda se volvió Perrunda: un antojito Cuisine de arroz, res y verduras para lomitos.",
     image: "/cuisine/products/perrundas-card-v4.webp",
     imageAlt: "Perrundas envueltas y presentadas sobre una charola",
-    options: [{ label: "Pack de 4", price: 80 }],
+    options: [{ label: "Pack de 4", price: 90 }],
     detail:
       "Cada pedido incluye 4 piezas elaboradas con base de arroz, proteína de res y verduras. Son ideales para compartir durante una celebración o repartir como premios ocasionales.",
     imageTone: "#e5efe8",
@@ -630,8 +630,8 @@ const products: CuisineProduct[] = [
     image: "/cuisine/products/chilaquidogs-card-v4.webp",
     imageAlt: "ChilaquiDogs servido en una cajita",
     options: [
-      { label: "Petit", price: 65 },
-      { label: "Grande", price: 85 },
+      { label: "Petit", price: 75 },
+      { label: "Grande", price: 95 },
     ],
     detail:
       "Los totopos se preparan con harina de avena. Elige proteína de res o pollo y salsa roja de zanahoria con manzana, o verde de calabaza con manzana. La receta incorpora probióticos y está disponible en tamaño Petit o Grande.",
@@ -647,7 +647,7 @@ const products: CuisineProduct[] = [
       "Una pizza que sí pertenece a su menú: pequeña, horneada y hecha especialmente para lomitos.",
     image: "/cuisine/products/pizzet-card-v4.webp",
     imageAlt: "Pizzet individual para mascota dentro de una caja",
-    options: [{ label: "Individual", price: 60 }],
+    options: [{ label: "Individual", price: 70 }],
     detail:
       "La Pizzet individual se prepara con harina de avena, zanahoria, manzana y carne de res. Es un antojito para perro pensado como premio complementario, no como reemplazo de su comida habitual.",
     imageTone: "#eee6dc",
@@ -663,8 +663,8 @@ const products: CuisineProduct[] = [
     image: "/cuisine/products/happy-box-card-v3.webp",
     imageAlt: "Caja de regalo Happy Box de Guaurritas",
     options: [
-      { label: "Happy Box", price: 160 },
-      { label: "Happy Box Deluxe", price: 210 },
+      { label: "Happy Box", price: 175 },
+      { label: "Happy Box Deluxe", price: 225 },
     ],
     detail:
       "Elige Happy Box o Happy Box Deluxe. Ambas reúnen una selección surtida de premios Guaurritas más un juguete; el contenido puede variar según disponibilidad y puedes contarnos para quién es al personalizar el pedido.",
@@ -680,7 +680,7 @@ const products: CuisineProduct[] = [
       "El uniforme oficial de quien cumple años en el Guaurriverse: listo para la foto y el apapacho.",
     image: "/cuisine/products/gorrito-transparent.png",
     imageAlt: "Gorrito azul de cumpleaños para mascota",
-    options: [{ label: "Gorrito", price: 50 }],
+    options: [{ label: "Gorrito", price: 60 }],
     detail:
       "Incluye un gorrito de cumpleaños como extra decorativo. Colócalo solo durante la celebración y siempre con supervisión para que el festejado esté cómodo.",
     badge: "Nuevo",
@@ -697,7 +697,7 @@ const products: CuisineProduct[] = [
     imageAlt: "Velitas rosas de números para cumpleaños",
     options: [
       { label: "Velita chica", price: 10 },
-      { label: "Velita grande", price: 40 },
+      { label: "Velita grande", price: 50 },
     ],
     detail:
       "Elige velita chica o grande. La velita chica va sin personalización; en la velita grande indícanos el número del cumpleañero. Es un elemento decorativo: mantenlo fuera del alcance de la mascota y retíralo del pastel antes de servir.",
@@ -713,7 +713,7 @@ const products: CuisineProduct[] = [
       "Banderines para declarar oficialmente que hoy su rincón pertenece al Guaurriverse.",
     image: "/cuisine/products/pancarta-card-v2.png",
     imageAlt: "Pancarta colorida de Happy Birthday",
-    options: [{ label: "Pancarta", price: 80 }],
+    options: [{ label: "Pancarta", price: 90 }],
     detail:
       "Incluye una pancarta decorativa de cumpleaños para vestir la mesa, la sesión de fotos o su rincón de celebración. No incluye pastel ni otros accesorios.",
     badge: "Nuevo",
@@ -1284,7 +1284,7 @@ export default function CuisineStoreApp({
         name: selectedProduct.name,
         detail: `4 bolsas de 100 g · ${summary}`,
         personalization: `Combinación del kit: ${summary}`,
-        unitPrice: halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE),
+        unitPrice: getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode),
         image: cartImage,
         fulfillment: "national",
       });
@@ -1326,7 +1326,7 @@ export default function CuisineStoreApp({
         name: selectedProduct.name,
         detail,
         personalization: `GuaurriCookies: ${cookieSummary} · Sazonador: ${descubreSazonador} ×1 · GuaurriSticks ×1`,
-        unitPrice: DESCUBRE_GUAURRITAS_PRICE,
+        unitPrice: getCuisineOptionPrice(DESCUBRE_GUAURRITAS_PRODUCT_KEY, 0, DESCUBRE_GUAURRITAS_PRICE, fulfillmentMode),
         image: cartImage,
         fulfillment: "national",
       });
@@ -1729,9 +1729,9 @@ export default function CuisineStoreApp({
                       : `${formatBulkWeight(bulkTargetGrams)} · ${money(bulkPrice)}`
                     : "Elige cantidad"
                   : isGuaurriCookiesKit
-                    ? money(halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE))
+                    ? money(getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode))
                   : isDescubreGuaurritas
-                    ? money(DESCUBRE_GUAURRITAS_PRICE)
+                    ? money(getCuisineOptionPrice(DESCUBRE_GUAURRITAS_PRODUCT_KEY, 0, DESCUBRE_GUAURRITAS_PRICE, fulfillmentMode))
                   : `${currentOption.label} · ${money(currentDisplayPrice)}`}
               </small>
             </span>
@@ -1824,9 +1824,9 @@ export default function CuisineStoreApp({
                           ? "Cotización de mayoreo"
                           : money(bulkPrice)
                       : isGuaurriCookiesKit
-                        ? <ProductPrice price={halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE)} original={KIT_GUAURRICOOKIES_PRICE} />
+                        ? <ProductPrice price={getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode)} original={getCuisineRegularOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode)} />
                       : isDescubreGuaurritas
-                        ? money(DESCUBRE_GUAURRITAS_PRICE)
+                        ? money(getCuisineOptionPrice(DESCUBRE_GUAURRITAS_PRODUCT_KEY, 0, DESCUBRE_GUAURRITAS_PRICE, fulfillmentMode))
                       : isPetcake && petcakeFinish === null
                         ? "Elige acabado"
                         : <ProductPrice price={currentDisplayPrice} original={getCuisineRegularOptionPrice(selectedProduct.id, currentOptionIndex, currentOption.price, fulfillmentMode)} />}
@@ -2012,7 +2012,7 @@ export default function CuisineStoreApp({
                       ))}
                     </div>
                     <p className="bulk-preset-note">
-                      {fulfillmentMode === "national" ? "Precio nacional según gramaje · envío aparte" : "$60 por cada 100 g"}
+                      {fulfillmentMode === "national" ? "Precio nacional según gramaje · envío aparte" : "Precio según gramaje"}
                       {" · "}
                       <button
                         type="button"
@@ -2124,7 +2124,7 @@ export default function CuisineStoreApp({
                         {isBulkWholesaleQuote ? (
                           <p>Desde 5 kg confirmamos precio y producción.</p>
                         ) : (
-                          <p>{fulfillmentMode === "national" ? "Precio nacional según gramaje · envío aparte" : "$60 por cada 100 g · sin descuento"}</p>
+                          <p>{fulfillmentMode === "national" ? "Precio nacional según gramaje · envío aparte" : "Precio según gramaje · sin descuento"}</p>
                         )}
                       </div>
                     </div>
@@ -3130,16 +3130,16 @@ export default function CuisineStoreApp({
                         ? "Cotización de mayoreo"
                         : money(bulkPrice)
                     : isGuaurriCookiesKit
-                      ? <ProductPrice price={halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE)} original={KIT_GUAURRICOOKIES_PRICE} />
+                      ? <ProductPrice price={getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode)} original={getCuisineRegularOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode)} />
                     : isDescubreGuaurritas
-                      ? money(DESCUBRE_GUAURRITAS_PRICE)
+                      ? money(getCuisineOptionPrice(DESCUBRE_GUAURRITAS_PRODUCT_KEY, 0, DESCUBRE_GUAURRITAS_PRICE, fulfillmentMode))
                     : isPetcake && petcakeFinish === null
                       ? "Selecciona el acabado"
                       : <ProductPrice price={currentDisplayPrice} original={getCuisineRegularOptionPrice(selectedProduct.id, currentOptionIndex, currentOption.price, fulfillmentMode)} />}
                 </p>
               </div>
-              {fulfillmentMode === "leon" && <p className="product-decision-help">Precio con transferencia SPEI. El total con tarjeta se muestra en el carrito antes de continuar. Pago completo; entrega por confirmar.</p>}
-              {isGuaurriCookiesKit && <p className="product-decision-help">Pedido mínimo nacional: ${NATIONAL_COMMERCE.minimumOrderMxn} en productos. {halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE) < NATIONAL_COMMERCE.minimumOrderMxn ? `Con este kit faltan ${money(NATIONAL_COMMERCE.minimumOrderMxn - halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE))} para alcanzar el mínimo; puedes agregar otra presentación desde el catálogo.` : "El envío se calcula aparte."}</p>}
+              {fulfillmentMode === "leon" && <p className="product-decision-help">Mismo precio con SPEI o tarjeta. Pago completo; entrega por confirmar.</p>}
+              {isGuaurriCookiesKit && <p className="product-decision-help">Pedido mínimo nacional: ${NATIONAL_COMMERCE.minimumOrderMxn} en productos. {getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode) < NATIONAL_COMMERCE.minimumOrderMxn ? `Con este kit faltan ${money(NATIONAL_COMMERCE.minimumOrderMxn - getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode))} para alcanzar el mínimo; puedes agregar otra presentación desde el catálogo.` : "El envío se calcula aparte."}</p>}
               <button
                 type="button"
                 onClick={addToCart}
@@ -3148,11 +3148,11 @@ export default function CuisineStoreApp({
               >
                 {isGuaurriCookiesKit
                   ? kitSelectionComplete
-                    ? `Agregar kit al carrito · ${money(halloweenPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, KIT_GUAURRICOOKIES_PRICE))}`
+                    ? `Agregar kit al carrito · ${money(getCuisineOptionPrice(KIT_GUAURRICOOKIES_PRODUCT_KEY, 0, KIT_GUAURRICOOKIES_PRICE, fulfillmentMode))}`
                     : "Elige 4 bolsas para continuar"
                   : isDescubreGuaurritas
                     ? descubreSelectionComplete
-                      ? `Agregar al carrito · ${money(DESCUBRE_GUAURRITAS_PRICE)}`
+                      ? `Agregar al carrito · ${money(getCuisineOptionPrice(DESCUBRE_GUAURRITAS_PRODUCT_KEY, 0, DESCUBRE_GUAURRITAS_PRICE, fulfillmentMode))}`
                       : "Completa tu kit para continuar"
                     : isBulkWholesaleQuote
                       ? "Solicitar cotización"

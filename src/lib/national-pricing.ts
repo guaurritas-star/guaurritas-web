@@ -1,3 +1,4 @@
+import { calculateProtectedOnlineTotal } from "@/lib/payment-pricing";
 import { halloweenPrice } from "@/lib/seasonal-promotions";
 import type { FulfillmentMode } from "@/lib/fulfillment-store";
 
@@ -17,6 +18,9 @@ const NATIONAL_OPTION_PRICES: Record<string, readonly number[]> = {
   gorrito: [59],
   velitas: [15, 49],
   pancarta: [95],
+  // El envío nacional conserva su precio; el de León ya absorbe la tarjeta.
+  "guaurricookies-kit": [299],
+  "descubre-guaurritas": [399],
 };
 
 const NATIONAL_COOKIE_PRICES = new Map<number, number>([
@@ -95,7 +99,7 @@ export function getCuisineCookiePrice(
   localPrice: number,
   fulfillment: FulfillmentMode,
 ) {
-  return fulfillment === "national" ? getNationalCookiePrice(grams, localPrice) : Math.round(grams * 0.6 * 100) / 100;
+  return fulfillment === "national" ? getNationalCookiePrice(grams, localPrice) : calculateProtectedOnlineTotal(Math.round(grams * 0.6 * 100) / 100);
 }
 
 export function getNationalPriceForCartItemId(id: string, fallbackPrice: number) {
@@ -115,7 +119,8 @@ export function getNationalPriceForCartItemId(id: string, fallbackPrice: number)
     return NATIONAL_OPTION_PRICES.gorrito[0] ?? fallbackPrice;
   }
 
-  const optionIndex = Number(parts[2]);
+  const singleOption = productId === "guaurricookies-kit" || productId === "descubre-guaurritas";
+  const optionIndex = singleOption ? 0 : Number(parts[2]);
   if (!Number.isInteger(optionIndex) || optionIndex < 0) return fallbackPrice;
 
   const basePrice = NATIONAL_OPTION_PRICES[productId]?.[optionIndex];
@@ -127,11 +132,13 @@ export function getCartRegularPrice(id: string, localBase: number, savedPrice: n
   const parts = id.split(":");
   if (parts[0] === "couture") {
     const index = ["mini", "chica", "mediana", "grande", "xl"].indexOf(parts[3]);
-    return index < 0 ? savedPrice : (fulfillment === "national" ? [249, 309, 359, 409, 479] : [219, 279, 329, 379, 439])[index];
+    return index < 0 ? savedPrice : (fulfillment === "national" ? [249, 309, 359, 409, 479] : [235, 295, 350, 400, 465])[index];
   }
   if (parts[0] !== "cuisine") return savedPrice;
   if (parts[1] === "guaurricookies") return getCuisineCookiePrice(Number(parts[2]), localBase, fulfillment);
-  if (parts[1] === "guaurricookies-kit") return 299;
+  if (parts[1] === "guaurricookies-kit" || parts[1] === "descubre-guaurritas") {
+    return getCuisineRegularOptionPrice(parts[1], 0, localBase, fulfillment);
+  }
   if (parts[1] === "gorrito" && fulfillment === "national") return NATIONAL_OPTION_PRICES.gorrito[0];
   return getCuisineRegularOptionPrice(parts[1], Number(parts[2]), localBase, fulfillment);
 }

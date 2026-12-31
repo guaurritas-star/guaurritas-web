@@ -160,7 +160,7 @@ export default function StoreApp({
           {mode === "national" ? (
             <p>Envío nacional: pedido mínimo ${NATIONAL_SHIPPING_PROMO.minimumOrder}. Envío ${NATIONAL_SHIPPING_PROMO.standardRate}; gratis desde ${NATIONAL_SHIPPING_PROMO.freeShippingThreshold} para pedidos de hasta {NATIONAL_SHIPPING_PROMO.maxWeightKg} kg. El plazo y el total se confirman en el checkout.</p>
           ) : (
-            <p>En León eliges día y hora: de lunes a viernes de 6:00 a 9:00 p.m. y sábado y domingo de 1:00 a 7:30 p.m., cada media hora y con 1 día de anticipación; el punto se confirma por WhatsApp y Uber tiene costo adicional. El total con SPEI y tarjeta se muestra en el carrito.</p>
+            <p>En León eliges día y hora: de lunes a viernes de 6:00 a 9:00 p.m. y sábado y domingo de 1:00 a 7:30 p.m., cada media hora y con 1 día de anticipación; el punto se confirma por WhatsApp y Uber tiene costo adicional. Pagas lo mismo con SPEI o con tarjeta.</p>
           )}
         </details>
       </header>

@@ -17,7 +17,6 @@ import {
 } from "@/lib/cart-store";
 import { withBasePath } from "@/lib/base-path";
 import { requestWixCheckout } from "@/lib/wix-checkout-bridge";
-import { buildProtectedUnitPrices } from "@/lib/payment-pricing";
 import {
   NATIONAL_SHIPPING_PROMO,
   getNationalShippingPromoState,
@@ -213,7 +212,6 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
   const leonTransferTotal = itemTotal(leonItems);
   // Los precios nacionales ya incluyen procesamiento + reserva logística.
   const nationalOnlineTotal = nationalBaseTotal;
-  const leonOnlineTotal = buildProtectedUnitPrices(leonItems).protectedTotal;
   const nationalShippingPromo = getNationalShippingPromoState(
     nationalItems,
     nationalOnlineTotal,
@@ -406,7 +404,7 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
             <strong>{item.name}</strong>
             <small>{item.detail}</small>
             {item.personalization && <small className="cart-personalization">Personalización: {item.personalization}</small>}
-            <small>{money(item.unitPrice)} por unidad{item.fulfillment === "leon" ? " · SPEI" : ""} · {item.quantity} {item.quantity === 1 ? "unidad" : "unidades"}</small>
+            <small>{money(item.unitPrice)} por unidad · {item.quantity} {item.quantity === 1 ? "unidad" : "unidades"}</small>
             <small
               className={`mt-1 font-bold ${
                 item.fulfillment === "national"
@@ -535,14 +533,10 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                     <p className="cart-leon-location">
                       <SystemIcon name="pin" /> Entrega en León, Gto.
                     </p>
-                    <dl className="shopping-payment-totals" aria-label="Total según forma de pago">
-                      <div><dt>Transferencia SPEI</dt><dd>{money(leonTransferTotal)}</dd></div>
-                      <div><dt>Tarjeta · +{money(leonOnlineTotal - leonTransferTotal)} de procesamiento</dt><dd>{money(leonOnlineTotal)}</dd></div>
-                    </dl>
                     <p className="cart-payment-explanation">En el siguiente paso eliges el día y cómo lo recibes.</p>
                     <div className="cart-leon-cta">
-                      <p className="cart-leon-total"><span>Total con SPEI</span><strong>{money(leonTransferTotal)}</strong></p>
-                      <p className="cart-leon-card-total">Con tarjeta: {money(leonOnlineTotal)}</p>
+                      <p className="cart-leon-total"><span>Total</span><strong>{money(leonTransferTotal)}</strong></p>
+                      <p className="cart-leon-card-total">Mismo precio con SPEI o tarjeta</p>
                       <ShoppingButton
                         type="button"
                         onClick={goToLeonCheckout}
@@ -735,7 +729,7 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                 )}
 
                 <div className={`cart-continue-row flex flex-wrap items-center justify-between gap-2 border-t border-[#d6dee5] pt-3${leonItems.length > 0 && nationalItems.length === 0 ? " is-leon" : ""}`}>
-                  <strong>Total de productos{leonItems.length > 0 && nationalItems.length === 0 ? " · SPEI en León" : ""}: {money(cart.total)}</strong>
+                  <strong>Total de productos: {money(cart.total)}</strong>
                   <button
                     type="button"
                     className="cart-continue-shopping"
@@ -801,8 +795,8 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                       >
                         <span className="checkout-pay-dot" aria-hidden="true" />
                         <span className="min-w-0">
-                          <strong>Transferencia SPEI <em className="checkout-pay-tag">Mejor precio</em></strong>
-                          <small>Precio preferencial · te damos la CLABE al continuar</small>
+                          <strong>Transferencia SPEI</strong>
+                          <small>Te damos la CLABE al continuar</small>
                         </span>
                         <b>{money(leonTransferTotal)}</b>
                       </button>
@@ -816,9 +810,9 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                         <span className="checkout-pay-dot" aria-hidden="true" />
                         <span className="min-w-0">
                           <strong>Tarjeta / pago en línea</strong>
-                          <small>+{money(leonOnlineTotal - leonTransferTotal)} de procesamiento · pago seguro con Wix</small>
+                          <small>Mismo precio · pago seguro con Wix</small>
                         </span>
-                        <b>{money(leonOnlineTotal)}</b>
+                        <b>{money(leonTransferTotal)}</b>
                       </button>
                     </div>
 
@@ -841,7 +835,7 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                           {resolvedPaymentPreferences.deliveryMethod === "pickup_point" && <div><dt>Punto medio</dt><dd>{resolvedPaymentPreferences.deliveryPoint}</dd></div>}
                           {["home_delivery", "uber_eats"].includes(resolvedPaymentPreferences.deliveryMethod) && <div><dt>Dirección</dt><dd>{resolvedPaymentPreferences.deliveryAddress}</dd></div>}
                           <div><dt>Fecha y horario solicitados</dt><dd>{formatLeonDate(resolvedPaymentPreferences.deliveryDate)} · {formatLeonTime(resolvedPaymentPreferences.preferredTime)}</dd></div>
-                          <div><dt>Productos · {leonPaymentMethod === "online" ? "tarjeta con procesamiento" : "SPEI"}</dt><dd>{money(leonPaymentMethod === "online" ? leonOnlineTotal : leonTransferTotal)}</dd></div>
+                          <div><dt>Productos · {leonPaymentMethod === "online" ? "tarjeta" : "SPEI"}</dt><dd>{money(leonTransferTotal)}</dd></div>
                         </dl>
                         <p>Disponibilidad pendiente de confirmar por WhatsApp. Si eliges Uber, su costo se cotiza aparte.</p>
                       </section>
@@ -862,7 +856,7 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                       >
                         {checkoutBusy
                           ? "Preparando pago…"
-                          : `Pagar ${money(leonOnlineTotal)} con tarjeta`}
+                          : `Pagar ${money(leonTransferTotal)} con tarjeta`}
                       </button>
                     )}
 
@@ -897,8 +891,8 @@ export default function TaskbarCart({ onShop }: { onShop: () => void }) {
                   <div><dt>Día y hora</dt><dd>{leonOrderPreferences.deliveryDate && leonOrderPreferences.preferredTime ? `${formatLeonDate(leonOrderPreferences.deliveryDate)} · ${formatLeonTime(leonOrderPreferences.preferredTime)}` : "Por elegir"}</dd></div>
                 </dl>
                 <p className="checkout-summary-total">
-                  <span>{leonStep === "payment" && leonPaymentMethod === "online" ? "Total con tarjeta" : "Total con SPEI"}</span>
-                  <strong>{money(leonStep === "payment" && leonPaymentMethod === "online" ? leonOnlineTotal : leonTransferTotal)}</strong>
+                  <span>Total</span>
+                  <strong>{money(leonTransferTotal)}</strong>
                 </p>
                 {leonStep === "delivery" ? (
                   <>
